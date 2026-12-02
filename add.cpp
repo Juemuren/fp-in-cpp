@@ -10,6 +10,6 @@
 
   ᗒ >> x >> y;
 
-  ᗕ << ᗜ("uncurry: {} + {} = {}", x, y, uncurry_add(x, y)) << ᒧ;
-  ᗕ << ᗜ("curry: {} + {} = {}", x, y, curry_add(x)(y)) << ᒧ;
+  ᗕ << Ɵ("uncurry: {} + {} = {}", x, y, uncurry_add(x, y)) << ᒧ;
+  ᗕ << Ɵ("curry: {} + {} = {}", x, y, curry_add(x)(y)) << ᒧ;
 }

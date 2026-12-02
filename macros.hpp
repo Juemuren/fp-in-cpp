@@ -15,7 +15,7 @@
 #define ᗛ std::cerr
 #define ᒧ std::endl
 #define ᒪ std::getline
-#define ᗜ(...) std::format(__VA_ARGS__)
+#define Ɵ(...) std::format(__VA_ARGS__)
 
 #define ℕ unsigned int
 #define ℤ int
@@ -29,12 +29,14 @@
 
 #define Σᵡ std::string
 #define Σᵛ std::string_view
-#define ᑐ std::from_chars
-#define ᑕ std::to_chars
+#define ꓛ std::from_chars
+#define ꓚ std::to_chars
+#define ι std::views::iota
 #define σ std::views::filter
 #define τ std::views::transform
+#define Ж std::views::take
 
-#define ᑌ std::optional
+#define ⵡ std::optional
 #define ø std::nullopt
 #define Ӿ std::errc
 

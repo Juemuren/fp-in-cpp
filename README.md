@@ -26,6 +26,8 @@ make add.out
 ## 程序示例
 
 - [add.cpp](add.cpp) 演示柯里化
+- [checkout.cpp](checkout.cpp) 演示函数组合
 - [fib.cpp](fib.cpp) 演示递归
 - [orders.cpp](orders.cpp) 演示管道与折叠
+- [squares.cpp](squares.cpp) 演示惰性求值
 - [temperature.cpp](temperature.cpp) 演示错误处理

@@ -26,5 +26,5 @@
 
   Φ total = ᓕ(paid_totals, 0, λ(ℤ sum, ℤ amount) $(sum + amount));
 
-  ᗕ << ᗜ("Paid total: {}", total) << ᒧ;
+  ᗕ << Ɵ("Paid total: {}", total) << ᒧ;
 }
