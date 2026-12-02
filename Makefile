@@ -1,0 +1,17 @@
+CXX := clang++
+CFG := cpp.cfg
+CXXFLAGS := @$(CFG)
+
+EXE := $(if $(filter Windows_NT,$(OS)),.exe,.out)
+SRC := $(wildcard *.cpp)
+BIN := $(SRC:.cpp=$(EXE))
+
+.PHONY: all clean
+
+all: $(BIN)
+
+%$(EXE): %.cpp $(CFG)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+clean:
+	$(RM) $(BIN)
