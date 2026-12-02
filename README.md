@@ -28,7 +28,9 @@ make add.out
 - [add.cpp](add.cpp) 演示柯里化和部分应用
 - [checkout.cpp](checkout.cpp) 演示函数组合
 - [fib.cpp](fib.cpp) 演示递归
-- [orders.cpp](orders.cpp) 演示管道与左折叠
+- [orders.cpp](orders.cpp) 演示积类型、管道与左折叠
+- [transactions.cpp](transactions.cpp) 演示和类型与访问
 - [html.cpp](html.cpp) 演示右折叠
+- [balances.cpp](balances.cpp) 演示前缀扫描
 - [squares.cpp](squares.cpp) 演示惰性求值
 - [temperature.cpp](temperature.cpp) 演示错误处理

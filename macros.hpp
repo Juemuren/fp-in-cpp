@@ -36,11 +36,15 @@
 #define τ std::views::transform
 #define Ж std::views::take
 
+#define Π struct
+#define Σ std::variant
+#define Ψ std::visit
 #define ⵡ std::optional
 #define ø std::nullopt
 #define Ӿ std::errc
 
-#define Π struct
 #define 卌 std::array
 #define ᓕ std::ranges::fold_left
 #define ᓓ std::ranges::fold_right
+#define ᓕᵡ std::inclusive_scan
+#define ᓕᵒ std::exclusive_scan
