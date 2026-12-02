@@ -2,8 +2,8 @@
 #include <format>
 #include <iostream>
 
-Φ uncurry_add = λ(ℤ x, ℤ y) $(x + y);
-Φ curry_add = λ(ℤ x) $(Λ(ℤ y) $(x + y));
+Ξ Φ uncurry_add = λ(ℤ x, ℤ y) $(x + y);
+Ξ Φ curry_add = λ(ℤ x) $(Λ(ℤ y) $(x + y));
 
 ᐃ {
   ℤ x; ℤ y;

@@ -10,24 +10,24 @@
 Ξ ℝ fahrenheit_scale = 1.8;
 Ξ ℝ fahrenheit_offset = 32.0;
 
-Φ parse_integer = λ(Σᵛ input) -> ⵡ<ℤ> {
+Ξ Φ parse_integer = λ(Σᵛ input) -> ⵡ<ℤ> {
   ℤ value{};
   Φ end = input.data() + input.size();
   Φ [ptr, error] = ꓛ(input.data(), end, value);
   Ω error == Ӿ{} && ptr == end ? ⵡ{value} : ø;
 };
 
-Φ validate_celsius = λ(ℤ celsius) -> ⵡ<ℤ> $(
+Ξ Φ validate_celsius = λ(ℤ celsius) -> ⵡ<ℤ> $(
   celsius >= min_celsius ? ⵡ{celsius} : ø
 );
 
-Φ to_fahrenheit = λ(ℤ celsius) $(celsius * fahrenheit_scale + fahrenheit_offset);
+Ξ Φ to_fahrenheit = λ(ℤ celsius) $(celsius * fahrenheit_scale + fahrenheit_offset);
 
 ᐃ {
   Σᵡ input;
   ᒪ(ᗒ, input);
 
-  Φ fahrenheit = parse_integer(input)
+  Ξ Φ fahrenheit = parse_integer(input)
     .and_then(validate_celsius)
     .transform(to_fahrenheit);
 

@@ -24,7 +24,7 @@
     | σ(λ(Ξ Order& order) $(order.paid))
     | τ(λ(Ξ Order& order) $(order.price * order.quantity));
 
-  Φ total = ᓕ(paid_totals, 0, λ(ℤ sum, ℤ amount) $(sum + amount));
+  Ξ Φ total = ᓕ(paid_totals, 0, λ(ℤ sum, ℤ amount) $(sum + amount));
 
   ᗕ << Ɵ("Paid total: {}", total) << ᒧ;
 }
