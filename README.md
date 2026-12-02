@@ -2,7 +2,7 @@
 
 本项目展示如何在 C++ 中进行函数式编程。
 
-为了让程序更加不像传统 C++~~（同时也是为了满足个人审美癖好）~~，本项目使用直观的 Unicode 符号替换了 C++ 的关键字。相关宏统一定义在 [macros.hpp](macros.hpp) 中。
+为了让程序更加不像传统 C++~~（同时也是为了满足个人审美癖好）~~，本项目使用直观的 Unicode 符号替换了 C++ 的部分关键字和标准库接口。相关宏统一定义在 [macros.hpp](macros.hpp) 中。
 
 ## 构建
 
@@ -27,3 +27,5 @@ make add.out
 
 - [add.cpp](add.cpp) 演示柯里化
 - [fib.cpp](fib.cpp) 演示递归
+- [orders.cpp](orders.cpp) 演示管道与折叠
+- [temperature.cpp](temperature.cpp) 演示错误处理

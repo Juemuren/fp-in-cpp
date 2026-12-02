@@ -1,5 +1,6 @@
 CXX := clang++
 CFG := cpp.cfg
+MACROS := macros.hpp
 CXXFLAGS := @$(CFG)
 
 EXE := $(if $(filter Windows_NT,$(OS)),.exe,.out)
@@ -10,7 +11,7 @@ BIN := $(SRC:.cpp=$(EXE))
 
 all: $(BIN)
 
-%$(EXE): %.cpp $(CFG)
+%$(EXE): %.cpp $(CFG) $(MACROS)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 clean:

@@ -1,4 +1,6 @@
 #include "./macros.hpp"
+#include <format>
+#include <iostream>
 
 Φ fib(ℤ n) -> ℤ $(
   n < 2
