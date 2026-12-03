@@ -6,11 +6,11 @@
 #include <string>
 #include <string_view>
 
-ᐃ {
+ᐊ {
   Ξ 卌 tags{Σᵛ{"article"}, Σᵛ{"p"}, Σᵛ{"strong"}};
-  Ξ Φ html = ᓓ(tags, Σᵡ{"Hello, world!"}, λ(Σᵛ tag, Ξ Σᵡ& content) $(
-    Ɵ("<{0}>{1}</{0}>", tag, content)
-  ));
+  Ξ α html = ᓓ(tags, Σᵡ{"Hello, world!"}, λ(Σᵛ tag, Ξ Σᵡ& content) {
+    ᐅ Ɵ("<{0}>{1}</{0}>", tag, content);
+  });
 
   ᗕ << html << ᒧ;
 }

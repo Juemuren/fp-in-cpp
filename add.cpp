@@ -1,11 +1,14 @@
 #include "./macros.hpp"
 #include <format>
+#include <functional>
 #include <iostream>
 
-Ξ Φ uncurry_add = λ(ℤ x, ℤ y) $(x + y);
-Ξ Φ curry_add = λ(ℤ x) $(Λ(ℤ y) $(x + y));
+Ξ Φ uncurry_add = λ(ℤ x, ℤ y) { ᐅ x + y; };
+Ξ Φ curry_add = λ(ℤ x) {
+  ᐅ λᵥ(ℤ y) { ᐅ x + y; };
+};
 
-ᐃ {
+ᐊ {
   ℤ x; ℤ y;
   ᗒ >> x >> y;
   ᗕ << Ɵ("uncurry: {} + {} = {}", x, y, uncurry_add(x, y)) << ᒧ;

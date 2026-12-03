@@ -2,13 +2,13 @@
 #include <format>
 #include <iostream>
 
-Φ fib(ℤ n) -> ℤ $(
-  n < 2
+α fib(ℤ n) -> ℤ {
+  ᐅ n < 2
     ? n
-    : fib(n-1) + fib(n-2)
-)
+    : fib(n - 1) + fib(n - 2);
+}
 
-ᐃ {
+ᐊ {
   ℤ x;
 
   ᗒ >> x;

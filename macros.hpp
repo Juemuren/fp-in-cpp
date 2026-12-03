@@ -1,14 +1,16 @@
 #pragma once
 
+#define ː using
 #define Ξ const
-#define Φ auto
-#define Ω return
-#define ᐃ int main()
 
-#define λ(...) [](__VA_ARGS__)
-#define Λ(...) [=](__VA_ARGS__)
-#define ƛ(...) [&](__VA_ARGS__)
-#define $(...) { return (__VA_ARGS__); }
+#define ᖷ if
+#define ᖶ else
+#define 卍 for
+#define 卐 while
+#define ᐊ int main()
+#define ᐅ return
+#define ᐁ break
+#define ᐃ continue
 
 #define ᗒ std::cin
 #define ᗕ std::cout
@@ -17,24 +19,35 @@
 #define ᒪ std::getline
 #define Ɵ(...) std::format(__VA_ARGS__)
 
+#define Φ std::function
+#define λ []
+#define λᵥ [=]
+#define λᵣ [&]
+#define Λ template
+#define κ concept
+#define τ typename
+#define α auto
+
 #define ℕ unsigned int
 #define ℤ int
 #define ℝ double
+#define ℂ std::complex<double>
 
 #define 𝔹 bool
 #define 丄 false
 #define 丅 true
-#define ᖷ if
-#define ᖶ else
+#define ǀ void
 
 #define Σᵡ std::string
 #define Σᵛ std::string_view
-#define ꓛ std::from_chars
-#define ꓚ std::to_chars
-#define ι std::views::iota
-#define σ std::views::filter
-#define τ std::views::transform
-#define Ж std::views::take
+#define ᐅꓛ std::from_chars
+#define ꓚᐊ std::to_chars
+
+#define ᐃᐃ std::views::iota
+#define ᐅᐅ std::views::transform
+#define ᐳᐸ std::views::filter
+#define ᐅǀ std::views::take
+#define ǀᐅ std::views::drop
 
 #define Π struct
 #define Σ std::variant

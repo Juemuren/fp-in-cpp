@@ -3,24 +3,23 @@
 #include <iostream>
 #include <variant>
 
-Π Deposit { ℤ cents; };
-Π Withdrawal { ℤ cents; };
-
-using Transaction = Σ<Deposit, Withdrawal>;
-
-template <class... Handlers>
-Π Overload : Handlers... {
-  using Handlers::operator()...;
+Π Deposit {
+  ℤ cents;
+  ℤ change() Ξ { ᐅ cents; }
 };
 
-Ξ Φ change = Overload{
-  λ(Deposit deposit) $(deposit.cents),
-  λ(Withdrawal withdrawal) $(-withdrawal.cents),
+Π Withdrawal {
+  ℤ cents;
+  ℤ change() Ξ { ᐅ -cents; }
 };
 
-ᐃ {
+ː Transaction = Σ<Deposit, Withdrawal>;
+
+Ξ α change = λ(Ξ α& transaction) { ᐅ transaction.change(); };
+
+ᐊ {
   Ξ 卌 transactions{Transaction{Deposit{100}}, Transaction{Withdrawal{40}}};
-  for (Ξ Transaction& transaction : transactions) {
+  卍 (Ξ Transaction& transaction : transactions) {
     ᗕ << Ψ(change, transaction) << ᒧ;
   }
 }

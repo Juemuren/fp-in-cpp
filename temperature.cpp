@@ -10,32 +10,34 @@
 Ξ ℝ fahrenheit_scale = 1.8;
 Ξ ℝ fahrenheit_offset = 32.0;
 
-Ξ Φ parse_integer = λ(Σᵛ input) -> ⵡ<ℤ> {
+Ξ α parse_integer = λ(Σᵛ input) -> ⵡ<ℤ> {
   ℤ value{};
-  Φ end = input.data() + input.size();
-  Φ [ptr, error] = ꓛ(input.data(), end, value);
-  Ω error == Ӿ{} && ptr == end ? ⵡ{value} : ø;
+  α end = input.data() + input.size();
+  α [ptr, error] = ᐅꓛ(input.data(), end, value);
+  ᐅ error == Ӿ{} && ptr == end ? ⵡ{value} : ø;
 };
 
-Ξ Φ validate_celsius = λ(ℤ celsius) -> ⵡ<ℤ> $(
-  celsius >= min_celsius ? ⵡ{celsius} : ø
-);
+Ξ α validate_celsius = λ(ℤ celsius) -> ⵡ<ℤ> {
+  ᐅ celsius >= min_celsius ? ⵡ{celsius} : ø;
+};
 
-Ξ Φ to_fahrenheit = λ(ℤ celsius) $(celsius * fahrenheit_scale + fahrenheit_offset);
+Ξ α to_fahrenheit = λ(ℤ celsius) {
+  ᐅ celsius * fahrenheit_scale + fahrenheit_offset;
+};
 
-ᐃ {
+ᐊ {
   Σᵡ input;
   ᒪ(ᗒ, input);
 
-  Ξ Φ fahrenheit = parse_integer(input)
+  Ξ α fahrenheit = parse_integer(input)
     .and_then(validate_celsius)
     .transform(to_fahrenheit);
 
   ᖷ (fahrenheit) {
     ᗕ << Ɵ("{:.1f} F", *fahrenheit) << ᒧ;
-    Ω 0;
+    ᐅ 0;
   }
 
   ᗛ << Ɵ("Expected an integer Celsius temperature of at least {}.", min_celsius) << ᒧ;
-  Ω 1;
+  ᐅ 1;
 }
