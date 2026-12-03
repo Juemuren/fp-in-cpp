@@ -15,10 +15,20 @@
 
 ː Transaction = Σ<Deposit, Withdrawal>;
 
-Ξ α change = λ(Ξ α& transaction) { ᐅ transaction.change(); };
+Ξ α change = λ(Ξ α& transaction) {
+  ᐅ transaction.change();
+};
 
 ᐊ {
-  Ξ 卌 transactions{Transaction{Deposit{100}}, Transaction{Withdrawal{40}}};
+  ℤ deposit, withdrawal;
+  ᗕ << "Enter deposit and withdrawal: ";
+  ᗒ >> deposit >> withdrawal;
+
+  Ξ 卌 transactions{
+    Transaction{Deposit{deposit}},
+    Transaction{Withdrawal{withdrawal}}
+  };
+
   卍 (Ξ Transaction& transaction : transactions) {
     ᗕ << Ψ(change, transaction) << ᒧ;
   }

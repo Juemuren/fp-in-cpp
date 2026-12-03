@@ -10,12 +10,14 @@
 
 ᐊ {
   ℤ x; ℤ y;
+  ᗕ << "Enter two integers: ";
   ᗒ >> x >> y;
-  ᗕ << Ɵ("uncurry: {} + {} = {}", x, y, uncurry_add(x, y)) << ᒧ;
+  ᗕ << Ɵ("uncurry: {} + {} = {}", x, y, uncurry_add(x, y)) << '\n';
   ᗕ << Ɵ("curry: {} + {} = {}", x, y, curry_add(x)(y)) << ᒧ;
 
   ℤ z;
+  ᗕ << "Enter an integer: ";
   ᗒ >> z;
-  Ξ Φ add_ten = curry_add(z);
-  ᗕ << Ɵ("partial application: {} + {} = {}, {} + {} = {}", z, x, add_ten(x), z, y, add_ten(y)) << ᒧ;
+  Ξ Φ add_z = curry_add(z);
+  ᗕ << Ɵ("partial application: {} + {} = {}, {} + {} = {}", z, x, add_z(x), z, y, add_z(y)) << ᒧ;
 }

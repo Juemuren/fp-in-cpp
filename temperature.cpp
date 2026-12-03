@@ -27,6 +27,7 @@
 
 ᐊ {
   Σᵡ input;
+  ᗕ << "Enter temperature: ";
   ᒪ(ᗒ, input);
 
   Ξ α fahrenheit = parse_integer(input)

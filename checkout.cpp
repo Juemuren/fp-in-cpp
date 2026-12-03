@@ -1,7 +1,6 @@
 #include "./macros.hpp"
 #include <format>
 #include <functional>
-#include <initializer_list>
 #include <iostream>
 
 Ξ α compose = λ(α f, α g) {
@@ -23,7 +22,12 @@
 ᐊ {
   Ξ α checkout_total = compose(add_shipping, apply_coupon);
 
-  卍 (ℤ subtotal : {5500, 6000}) {
+  ℤ subtotal;
+  卐 (丅) {
+    ᗕ << "Enter subtotals in cents (press <Ctrl-C> to exit): ";
+    ᖷ (!(ᗒ >> subtotal)) {
+      ᐁ;
+    }
     ᗕ << Ɵ("Subtotal: {} cents, amount due: {} cents", subtotal, checkout_total(subtotal)) << ᒧ;
   }
 }

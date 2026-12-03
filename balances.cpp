@@ -3,8 +3,17 @@
 #include <iostream>
 #include <numeric>
 
+Ξ ℤ length = 3;
+
 ᐊ {
-  Ξ 卌 changes{100, -40, 25};
+  卌<ℤ, length> changes{};
+  ᗕ << Ɵ("Enter {} balance changes: ", length);
+  卍 (ℤ& change : changes) {
+    ᖷ (!(ᗒ >> change)) {
+      ᐅ 1;
+    }
+  }
+
   卌<ℤ, changes.size()> balances{};
 
   ᓕᵡ(changes.begin(), changes.end(), balances.begin());
