@@ -1,4 +1,4 @@
-#include "./macros.hpp"
+#include "../include/macros.hpp"
 #include <array>
 #include <iostream>
 #include <numeric>

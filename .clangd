@@ -1,6 +1,6 @@
 CompileFlags:
   Add:
-    - --config=./cpp.cfg
+    - --config=../cpp.cfg
 
 Diagnostics:
   UnusedIncludes: None

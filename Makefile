@@ -1,18 +1,23 @@
 CXX := clang++
 CFG := cpp.cfg
-MACROS := macros.hpp
+MACROS := include/macros.hpp
 CXXFLAGS := @$(CFG)
 
-EXE := $(if $(filter Windows_NT,$(OS)),.exe,.out)
-SRC := $(wildcard *.cpp)
-BIN := $(SRC:.cpp=$(EXE))
+EXT := $(if $(filter Windows_NT,$(OS)),.exe,.out)
+EXAMPLES := $(basename $(notdir $(wildcard examples/*.cpp)))
+BIN := $(EXAMPLES:%=bin/%$(EXT))
 
-.PHONY: all clean
+.PHONY: all clean $(EXAMPLES)
 
 all: $(BIN)
 
-%$(EXE): %.cpp $(CFG) $(MACROS)
+$(EXAMPLES): %: bin/%$(EXT)
+
+bin/%$(EXT): examples/%.cpp $(CFG) $(MACROS) | bin
 	$(CXX) $(CXXFLAGS) $< -o $@
+
+bin:
+	$(if $(wildcard bin/.),,mkdir bin)
 
 clean:
 	$(RM) $(BIN)
